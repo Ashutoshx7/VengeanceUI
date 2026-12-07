@@ -1314,5 +1314,17 @@
     "files": [
       "public/r/tap-reveal.json"
     ]
+  },
+  {
+    "name": "voice-testimonials",
+    "dependencies": [
+      "lucide-react",
+      "clsx",
+      "tailwind-merge"
+    ],
+    "type": "registry:ui",
+    "files": [
+      "public/r/voice-testimonials.json"
+    ]
   }
 ]

@@ -89,6 +89,7 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
       { name: "Image Scatter", slug: "image-scatter", description: "Smooth scroll-triggered scattered photo gallery", componentName: "image-scatter" },
       { name: "Glow Border Card", slug: "glow-border-card", description: "Card with animated glow border", componentName: "glow-border-card" },
       { name: "Testimonials Card", slug: "testimonials-card", description: "Animated testimonial stack", componentName: "testimonials-card" },
+      { name: "Voice Testimonials", slug: "voice-testimonials", description: "Masonry wall of testimonial cards that play each person's voice note, with a scrubbable waveform and words that light up as they speak", componentName: "voice-testimonials", isNew: true },
       { name: "Highlight Grid", slug: "highlight-grid", description: "Grid with a colored highlight that glides behind the hovered cell", componentName: "highlight-grid", isNew: true },
       { name: "Developer Service Bento", slug: "research-bento-grid", description: "Animated developer-service showcase with interactive pricing and pause states", componentName: "research-bento-grid", isNew: true },
       { name: "Team Reveal Grid", slug: "team-reveal-grid", description: "Stateful team portraits with auto-cycling expertise reveals", componentName: "team-reveal-grid", isNew: true },
