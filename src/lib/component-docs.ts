@@ -296,6 +296,75 @@ export function ContactCard() {
       github: "https://github.com/MrSpideyNihal",
     },
   },
+  "voice-testimonials": {
+    dependencies: "npm install lucide-react clsx tailwind-merge",
+    includeUtils: true,
+    manualNotes: [
+      "This is a client component. It uses the browser's audio element and needs no animation library.",
+      "Each card plays one voice note at a time across the page: starting a card pauses whichever card was playing.",
+      "Pass timings (the start of each word in seconds) to sync the highlight exactly. Without them the timings are estimated from word length and punctuation, which is close for short clips.",
+      "Without peaks the waveform is decoded from the audio file when the card comes near the viewport. The file must be on the same origin or served with CORS headers; otherwise a placeholder shape stays.",
+      "Playback progress, the time and the spoken words are written straight to the DOM, so a playing card never re-renders React.",
+      "The waveform is a slider: drag or tap to seek, arrow keys skip 2 seconds, Home and End jump to the ends.",
+      "With reduced motion the word fade and bar transitions are turned off.",
+    ],
+    usageCode: `"use client"
+
+import { VoiceTestimonials } from "@/components/ui/voice-testimonials"
+
+const items = [
+  {
+    name: "Mira Okafor",
+    handle: "@miraships",
+    avatar: "/avatars/mira.jpg",
+    verified: true,
+    text: "Shipped our whole landing page in one afternoon.",
+    audioSrc: "/audio/mira.mp3",
+    timings: [0, 0.37, 0.74, 0.79, 0.93, 1.24, 1.3, 1.44],
+  },
+  { name: "Leo Brandt", handle: "@leobuilds", text: "Looks sick 👌" },
+]
+
+export function Testimonials() {
+  return <VoiceTestimonials items={items} columns={3} />
+}`,
+    props: [
+      { prop: "items", type: "VoiceTestimonialProps[]", defaultValue: "-", description: "Testimonials for the wall. Each item can take an id used as its key." },
+      { prop: "columns", type: "1 | 2 | 3 | 4", defaultValue: "4", description: "Columns on large screens. Cards go to the shortest column so the masonry stays even." },
+      { prop: "cardClassName", type: "string", defaultValue: "-", description: "Classes for every card, merged with cn." },
+      { prop: "className", type: "string", defaultValue: "-", description: "Additional classes for the grid, merged with cn." },
+    ],
+    additionalPropSections: [
+      {
+        title: "VoiceTestimonial",
+        data: [
+          { prop: "name", type: "string", defaultValue: "-", description: "Display name." },
+          { prop: "handle", type: "string", defaultValue: "-", description: "Handle under the name, e.g. '@mira'." },
+          { prop: "avatar", type: "string", defaultValue: "-", description: "Avatar URL. Initials are shown when it is missing." },
+          { prop: "verified", type: "boolean", defaultValue: "false", description: "Shows a verified badge next to the name." },
+          { prop: "href", type: "string", defaultValue: "-", description: "Turns the name into a link, e.g. to the original post." },
+          { prop: "text", type: "string", defaultValue: "-", description: "What they said. Line breaks are kept; @mentions, #tags and links are tinted." },
+          { prop: "audioSrc", type: "string", defaultValue: "-", description: "Recording of them saying the text. Without it the card is text only." },
+          { prop: "timings", type: "number[]", defaultValue: "-", description: "Start time in seconds of each word in text, in order." },
+          { prop: "peaks", type: "number[]", defaultValue: "-", description: "Waveform heights from 0 to 1, resampled to the bar count." },
+          { prop: "duration", type: "number", defaultValue: "-", description: "Clip length in seconds, shown before the audio metadata loads." },
+          { prop: "bars", type: "number", defaultValue: "40", description: "Most bars in the waveform. Narrow cards show fewer so each bar keeps 4px." },
+          { prop: "highlight", type: "boolean", defaultValue: "true", description: "Dims the words that have not been spoken yet while the clip plays." },
+        ],
+      },
+    ],
+    credits: [
+      {
+        author: "Ashutoshx7",
+        github: "https://github.com/Ashutoshx7",
+      },
+      {
+        author: "Aceternity UI",
+        website: "https://ui.aceternity.com",
+        role: "Card design inspired by its testimonial wall",
+      },
+    ],
+  },
   "team-reveal-grid": {
     dependencies: "npm install clsx tailwind-merge",
     includeUtils: true,

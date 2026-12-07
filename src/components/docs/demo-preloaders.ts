@@ -68,6 +68,7 @@ const DEMO_PRELOADERS: Record<string, () => Promise<unknown>> = {
   "liquid-ocean": () => import("@/components/docs/liquid-ocean"),
   "share-sheet": () => import("@/components/docs/share-sheet-demo"),
   "tap-reveal": () => import("@/components/docs/tap-reveal-demo"),
+  "voice-testimonials": () => import("@/components/docs/voice-testimonials-demo"),
   "model-viewer": () => import("@/components/docs/model-viewer"),
   "twisting-ribbon": () => import("@/components/docs/twisting-ribbon-demo"),
   "aurora-hero": () => import("@/components/docs/aurora-hero-demo"),
